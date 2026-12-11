@@ -156,21 +156,20 @@ strong { font-weight: var(--weight-strong); }
 .step-title:focus { outline: none; }
 .step-intro { color: var(--color-ink-muted); }
 
-/* Welk apparaat */
+/* Waar je deze stap doet: context, geen actie. Bewust zonder rand of vlak,
+   zodat het niet als knop of status leest. */
 .device {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  border: var(--border-strong) solid var(--color-ink);
-  border-radius: var(--radius);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
   margin: 0 0 var(--space-5);
-  background: var(--color-sheet);
+  color: var(--color-ink-muted);
 }
+.device strong { color: var(--color-ink); }
 .device svg {
   flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 .device p { margin: 0; }
 

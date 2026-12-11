@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MHI airco koppelen aan Home Assistant</title>
+  <meta name="description" content="Installeer de airco-module stap voor stap: firmware, wifi, inbouwen en koppelen met Home Assistant.">
+  <link rel="stylesheet" href="wizard.css">
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <script src="wizard.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>MHI airco koppelen aan Home Assistant</h1>
+    <p class="lead">Met deze module bedien je een airco van Mitsubishi Heavy Industries vanuit
+      Home Assistant. Je doorloopt vijf stappen. Reken op ongeveer een half uur.</p>
+
+    <h2>Wat heb je nodig?</h2>
+    <ul>
+      <li>De module met behuizing en de kabel (meegeleverd).</li>
+      <li>Een computer met Chrome of Edge en een USB-kabel naar de module.
+        Een iPhone of iPad werkt niet.</li>
+      <li>Home Assistant, al draaiend op je thuisnetwerk.</li>
+      <li>De naam en het wachtwoord van je wifi.</li>
+      <li>Toegang tot de meterkast en, als de airco hoog hangt, een trap.</li>
+    </ul>
+    <p class="muted">Dit is een testversie voor een kleine groep. Loop je ergens vast, stop dan
+      en neem contact op met degene van wie je de module kreeg.</p>
+  </header>
+
+  <main>
+    <!-- Stap 1: voorwaarden -->
+    <section class="step" id="stap-1" aria-labelledby="stap-1-titel">
+      <div class="step-head">
+        <span class="step-number" aria-hidden="true">1</span>
+        <h2 id="stap-1-titel">Lees en accepteer de voorwaarden</h2>
+      </div>
+      <p>Je sluit zelf een module aan op de print van je airco. Lees daarom eerst wat dat
+        betekent. Vink elk punt aan als het voor jou klopt.</p>
+
+      <fieldset class="agreements" id="agreements">
+        <legend>Vink aan wat voor jou klopt:</legend>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-ha" required>
+          <label for="akkoord-ha">Ik gebruik Home Assistant al op mijn thuisnetwerk. Deze module
+            werkt niet zonder.</label>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-stroom" required>
+          <label for="akkoord-stroom">Ik weet welke groep in de meterkast bij de airco hoort, en
+            haal de stroom eraf voordat ik de airco openmaak.</label>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-garantie" required>
+          <label for="akkoord-garantie">Ik begrijp dat de garantie van de fabrikant op mijn airco
+            kan vervallen als ik er iets op aansluit.</label>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-risico" required>
+          <label for="akkoord-risico">Ik installeer en gebruik de module op eigen risico. De maker
+            is niet aansprakelijk voor schade aan de airco, de woning of personen, voor zover de
+            wet dat toelaat.</label>
+        </div>
+        <div class="agreement">
+          <input type="checkbox" id="akkoord-test" required>
+          <label for="akkoord-test">Ik weet dat dit een testversie is, en dat de module of deze
+            pagina fouten kan bevatten.</label>
+        </div>
+      </fieldset>
+
+      <details id="voorwaarden">
+        <summary>Volledige voorwaarden lezen</summary>
+        <!-- Concepttekst. Juridisch nog te toetsen (zie AGENTS.md). -->
+        <p><strong>Wat dit is.</strong> Een zelfgebouwde module (ESP32 met open-source software:
+          ESPHome en het component mhi-ac-ctrl-esp32) die via de CNS-aansluiting met je airco
+          praat. Het is geen product van Mitsubishi Heavy Industries of van de maker van de print,
+          en die zijn er niet bij betrokken.</p>
+        <p><strong>Testversie.</strong> Je krijgt de module als deelnemer aan een kleine test. Er
+          is geen garantie dat hij werkt met jouw airco of blijft werken na updates.</p>
+        <p><strong>Jouw verantwoordelijkheid.</strong> Je volgt de stappen op deze pagina, haalt
+          de stroom van de airco af voordat je hem openmaakt, en stopt als iets er anders uitziet
+          dan op de plaatjes. Twijfel je, laat dan een installateur meekijken.</p>
+        <p><strong>Garantie van je airco.</strong> Fabrikanten en installateurs kunnen garantie
+          weigeren als er iets van derden op de airco is aangesloten. Haal je de module eraf, dan
+          is de airco weer zoals hij was; dat garandeert niet dat de garantie blijft.</p>
+        <p><strong>Aansprakelijkheid.</strong> De maker is niet aansprakelijk voor schade door
+          installatie of gebruik, voor zover de wet dat toelaat.</p>
+        <p><strong>Gegevens.</strong> De module praat alleen met je eigen Home Assistant op je
+          eigen netwerk. Updates haalt hij van deze website. Er gaan geen gegevens naar de maker.</p>
+      </details>
+
+      <p class="muted">De afstandsbediening van je airco blijft altijd gewoon werken.</p>
+    </section>
+
+    <!-- Stap 2: installeren -->
+    <section class="step" id="stap-2" aria-labelledby="stap-2-titel">
+      <div class="step-head">
+        <span class="step-number" aria-hidden="true">2</span>
+        <h2 id="stap-2-titel">Software installeren en wifi instellen</h2>
+      </div>
+      <ol>
+        <li>Sluit de module met de USB-kabel aan op je computer. De module zit nog niet in de airco.</li>
+        <li>Klik op <strong>Installeren</strong> en kies de module in de lijst die je browser toont.</li>
+        <li>Wacht tot de installatie klaar is. Daarna vraagt het venster om je wifi: kies je
+          netwerk en vul het wachtwoord in.</li>
+        <li>Sluit het venster en haal de USB-kabel los.</li>
+      </ol>
+
+      <figure class="illustration">
+        <div class="illustration-placeholder">Illustratie volgt: laptop met USB-kabel naar de module.</div>
+        <figcaption>Module met USB aan de computer, nog niet in de airco.</figcaption>
+      </figure>
+
+      <esp-web-install-button manifest="firmware/mhi-ac.manifest.json">
+        <button slot="activate" class="button" id="install-button" disabled
+          aria-describedby="gate-status">Installeren</button>
+        <span slot="unsupported" class="unsupported">Deze browser kan de module niet installeren.
+          Open deze pagina op een computer in Chrome of Edge.</span>
+        <span slot="not-allowed" class="unsupported">Installeren kan alleen via een beveiligde
+          verbinding (https). Open de pagina via het officiële adres.</span>
+      </esp-web-install-button>
+      <p class="gate-status" id="gate-status" role="status" data-ready="false">
+        Vink eerst alle punten bij stap 1 aan.</p>
+    </section>
+
+    <!-- Stap 3: inbouwen -->
+    <section class="step" id="stap-3" aria-labelledby="stap-3-titel">
+      <div class="step-head">
+        <span class="step-number" aria-hidden="true">3</span>
+        <h2 id="stap-3-titel">Module inbouwen in de airco</h2>
+      </div>
+
+      <div class="callout" role="note">
+        <p><strong>Eerst de stroom eraf.</strong> Zet de groep van de airco in de meterkast uit.
+          Controleer met de afstandsbediening dat de airco niet meer reageert.</p>
+      </div>
+
+      <figure class="illustration">
+        <div class="illustration-placeholder">Illustratie volgt: hand zet groep in de meterkast uit.</div>
+        <figcaption>Groep van de airco uit.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Open de voorkant van de binnenunit en zoek de aansluiting met het opschrift
+          <strong>CNS</strong> (5 pinnen).</li>
+        <li>Steek de kabel erin. De stekker past maar op één manier: het nokje wijst naar de
+          kant zoals op het plaatje. Gaat het zwaar, forceer dan niet.</li>
+        <li>Leg de kabel zo dat hij niet bekneld raakt, en leg de module op een plek binnen de
+          behuizing van de airco of er net naast.</li>
+        <li>Sluit de voorkant en zet de groep weer aan.</li>
+      </ol>
+
+      <figure class="illustration">
+        <div class="illustration-placeholder">Illustratie volgt: CNS-aansluiting op de print, gemarkeerd.</div>
+        <figcaption>Hier zit de CNS-aansluiting.</figcaption>
+      </figure>
+      <figure class="illustration">
+        <div class="illustration-placeholder">Illustratie volgt: stekker met nokje in de goede richting.</div>
+        <figcaption>Goed: nokje in de uitsparing.</figcaption>
+      </figure>
+      <figure class="illustration wrong">
+        <div class="illustration-placeholder">Illustratie volgt: stekker verkeerd om, rood kruis.</div>
+        <figcaption>Fout: niet andersom of met kracht.</figcaption>
+      </figure>
+
+      <p>Het lampje op de module gaat uit als alles goed gaat. Blijft het knipperen, kijk dan bij
+        <a href="#problemen">Problemen</a>.</p>
+    </section>
+
+    <!-- Stap 4: koppelen -->
+    <section class="step" id="stap-4" aria-labelledby="stap-4-titel">
+      <div class="step-head">
+        <span class="step-number" aria-hidden="true">4</span>
+        <h2 id="stap-4-titel">Koppelen met Home Assistant</h2>
+      </div>
+      <!-- Nog te controleren bij de eerste pilot: exacte teksten in HA en of HA de
+           api-sleutel zelf instelt zonder dat de gebruiker iets hoeft te doen. -->
+      <ol>
+        <li>Open Home Assistant en ga naar <strong>Instellingen → Apparaten &amp; diensten</strong>.</li>
+        <li>Bij <strong>Ontdekt</strong> staat een ESPHome-apparaat met de naam
+          <strong>MHI airco</strong> en een paar letters en cijfers erachter. Klik op
+          <strong>Toevoegen</strong>.</li>
+        <li>Kies de ruimte waar de airco hangt.</li>
+      </ol>
+      <figure class="illustration">
+        <div class="illustration-placeholder">Illustratie volgt: Home Assistant met ontdekt apparaat.</div>
+        <figcaption>De module verschijnt vanzelf in Home Assistant.</figcaption>
+      </figure>
+      <p>Na het koppelen staat de knop <strong>Actieve modus</strong> aan. Valt Home Assistant
+        langer dan een kwartier weg, dan gaat die vanzelf uit. De afstandsbediening blijft werken.</p>
+    </section>
+
+    <!-- Stap 5: zelftest -->
+    <section class="step" id="stap-5" aria-labelledby="stap-5-titel">
+      <div class="step-head">
+        <span class="step-number" aria-hidden="true">5</span>
+        <h2 id="stap-5-titel">Controleren of alles werkt</h2>
+      </div>
+      <!-- Zelftest nog te bouwen (zie AGENTS.md). -->
+      <p>Zet de airco aan vanuit Home Assistant en verander de temperatuur. Binnen een paar
+        seconden moet de airco reageren en het display de nieuwe stand tonen.</p>
+      <p class="muted">Een automatische zelftest komt in een volgende versie.</p>
+    </section>
+
+    <!-- Problemen -->
+    <section class="step" id="problemen" aria-labelledby="problemen-titel">
+      <h2 id="problemen-titel">Problemen</h2>
+      <h3>Mijn computer ziet de module niet</h3>
+      <p>Probeer een andere USB-kabel; sommige kabels laden alleen op en sturen geen gegevens.</p>
+      <h3>Het lampje op de module blijft knipperen</h3>
+      <p>De module heeft geen verbinding met wifi of Home Assistant. Controleer of de wifi in
+        de buurt van de airco sterk genoeg is.</p>
+      <h3>Home Assistant toont de airco, maar hij reageert niet</h3>
+      <p>Kijk in Home Assistant bij de module naar <strong>Frame-fouten</strong>. Loopt dat getal
+        snel op, of reageert de airco niet op de temperatuur, neem dan contact op.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">Open-source: <a href="https://github.com/dartoum/mhi-ac-installer">broncode
+      op GitHub</a>, gebouwd met <a href="https://esphome.io">ESPHome</a> en
+      <a href="https://github.com/hberntsen/mhi-ac-ctrl-esp32">mhi-ac-ctrl-esp32</a>. Niet
+      gelieerd aan Mitsubishi Heavy Industries.</p>
+  </footer>
+</body>
+</html>

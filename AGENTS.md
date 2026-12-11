@@ -104,6 +104,19 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   stekker verkeerd om). Gebaseerd op eigen foto's van de maker zodat ze kloppen met
   de echte print en het echte bordje.
 
+## Wizard-pagina (static/)
+- `index.html` + `wizard.css` + `wizard.js`, gewone HTML (Jekyll kopieert die ongewijzigd).
+  Geen designsysteem: één pagina rechtvaardigt er geen. Alle stijlwaarden staan als tokens
+  (CSS-variabelen) bovenin `wizard.css`, met licht en donker via `prefers-color-scheme`.
+- ESP Web Tools heeft geen uitgeschakelde staat. Daarom een eigen knop in
+  `slot="activate"` die `disabled` blijft tot alle vinkjes van stap 1 staan, met een
+  statusregel (`role="status"`) die zegt waarom.
+- Illustraties: gestippelde plekken (`.illustration-placeholder`), `.illustration.wrong`
+  voor "zo niet". Vervangen door lijntekeningen (SVG) op basis van foto's van de maker.
+- Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
+- Nog te controleren bij de pilot: teksten in HA bij het koppelen, en of HA de api-sleutel
+  instelt zonder handeling van de gebruiker.
+
 ## Volgende stappen
 1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Nog open uit de
    checklist: GitHub Pages op "GitHub Actions" zetten, eerste release (vereist push).

@@ -6,7 +6,7 @@ packages:
 esphome:
   # Projectherkenning voor adoptie en updates.
   project:
-    name: dartoum.mhi-ac
+    name: MHI-airco.module
     version: dev  # De GitHub-workflows vervangen dit door de releaseversie.
 
 # Bij adoptie in ESPHome Device Builder komt alleen de kern mee, zonder deze extra's.

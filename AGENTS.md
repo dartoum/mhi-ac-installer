@@ -124,6 +124,11 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 - Tekeningen: inline SVG met klassen `.d-*` (kleur via tokens), één handeling per kader,
   `.frame.is-wrong` voor "niet zo". Nu schematisch getekend; bijwerken naar de echte
   print en stekker zodra er foto's zijn. Elke stap heeft "Lukt het niet?" met hulp per stap.
+- Privacy: korte regel op het startscherm (wachtwoord via de kabel, alleen eigen HA, maker
+  ontvangt niets). De volledige voorwaarden noemen ook GitHub en unpkg (IP-adres); bewust niet
+  op het startscherm (vanzelfsprekend). ESP Web Tools blijft via unpkg: niets zelf bijhouden.
+- Projectnaam `MHI-airco.module` (staat in het ESP Web Tools-venster: "Install MHI-airco.module";
+  ESPHome eist een punt). Niet meer wijzigen zodra er bordjes in gebruik zijn.
 - Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
 - Nog te controleren bij de pilot: teksten in HA bij het koppelen, en of HA de api-sleutel
   instelt zonder handeling van de gebruiker. Mogelijk later: QR-code naar stap 3.

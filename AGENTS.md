@@ -113,8 +113,9 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 - Eén stap per scherm; de stap staat in de URL (`#stap-3`), zodat je op de telefoon verder
   kunt en de terugknop werkt. JS haalt de sectie-id's weg (anders springt de browser naar
   het anker, voorbij de voortgang); zonder JS staan alle stappen onder elkaar.
-- Per stap een contextregel (geen kaart: een omlijnd vlak las als knop of status): stap 2 op de laptop (Web Serial), stap 3 bij de airco met de
-  telefoon. Stap 2 eindigt met het adres van stap 3 voor op de telefoon.
+- Per stap een contextregel (geen kaart: een omlijnd vlak las als knop of status): stap 2 op de laptop (Web Serial), stap 3 bij de airco (eerst
+  doorlezen; apparaat vrij te kiezen, telefoon is een optie, geen eis). Stap 2 noemt het
+  adres van stap 3 voor wie op de telefoon verder wil.
 - Voorwaarden: "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel: geen vooraf
   uitgeschakelde knop). Ontbreekt een vinkje: foutsamenvatting met focus, en per vinkje
   "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 1);

@@ -192,6 +192,7 @@ strong { font-weight: var(--weight-strong); }
 .frame figure { margin: 0; }
 .frame .drawing {
   position: relative;
+  padding-top: var(--space-5);
   border-bottom: var(--border) solid var(--color-line);
 }
 .frame .drawing::before {
@@ -212,6 +213,11 @@ strong { font-weight: var(--weight-strong); }
 .frame figcaption {
   padding: var(--space-3) var(--space-4) var(--space-4);
 }
+.frame-action {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4) var(--space-5);
+}
 .frame.is-wrong { border-color: var(--color-danger); }
 .frame.is-wrong .drawing { border-bottom-color: var(--color-danger); }
 .frame.is-wrong figcaption strong { color: var(--color-danger); }
@@ -231,6 +237,7 @@ strong { font-weight: var(--weight-strong); }
 .d-on-signal { fill: none; stroke: var(--color-signal-ink); stroke-width: 3; stroke-linecap: round; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .d-text { fill: var(--drawing-stroke); font: var(--weight-heavy) 15px var(--font-body); }
+.d-text-small { fill: var(--drawing-stroke); font: var(--weight-strong) 13px var(--font-body); }
 .d-text-signal { fill: var(--color-signal); font: var(--weight-heavy) 15px var(--font-body); }
 
 /* Kaders */
@@ -405,9 +412,6 @@ details[open] summary {
 }
 .button-secondary:hover { border-color: var(--color-ink); }
 
-.install {
-  margin: 0 0 var(--space-5);
-}
 .unsupported {
   display: block;
   border: var(--border-strong) solid var(--color-danger);

@@ -195,17 +195,48 @@
         </li>
         <li class="frame">
           <figure>
+            <div class="drawing frame-action">
+              <esp-web-install-button manifest="firmware/mhi-ac.manifest.json">
+                <button slot="activate" class="button button-primary" type="button">Installeren</button>
+                <span slot="unsupported" class="unsupported">Deze browser kan de module niet installeren.
+                  Open deze pagina op een laptop of computer in Chrome of Edge.</span>
+                <span slot="not-allowed" class="unsupported">Installeren kan alleen via een beveiligde
+                  verbinding (https). Open de pagina via het officiële adres.</span>
+              </esp-web-install-button>
+            </div>
+            <figcaption>Klik op <strong>Installeren</strong>. Je browser opent een lijst met aansluitingen.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
             <div class="drawing">
-              <svg viewBox="0 0 320 170" role="img" aria-label="Venster met een lijst van apparaten waarin de module is geselecteerd">
-                <rect class="d-body" x="50" y="20" width="220" height="130" rx="8"/>
-                <path class="d-thin" d="M50 44h220"/>
-                <rect class="d-shade" x="70" y="58" width="180" height="22" rx="3"/>
-                <rect class="d-body" x="70" y="86" width="180" height="22" rx="3"/>
-                <rect class="d-signal" x="70" y="86" width="180" height="22" rx="3"/>
-                <rect class="d-signal-fill" x="200" y="118" width="50" height="20" rx="4"/>
+              <svg viewBox="0 0 320 180" role="img" aria-label="Lijst van de browser met drie regels; de regel USB JTAG/serial debug unit is gekozen">
+                <rect class="d-body" x="30" y="14" width="260" height="156" rx="8"/>
+                <rect class="d-body" x="44" y="30" width="232" height="96" rx="2"/>
+                <path class="d-thin" d="M44 62h232M44 94h232"/>
+                <rect class="d-ink" x="56" y="42" width="110" height="7" rx="3"/>
+                <rect class="d-ink" x="56" y="74" width="84" height="7" rx="3"/>
+                <rect class="d-signal" x="46" y="96" width="228" height="28" rx="2"/>
+                <text class="d-text-small" x="56" y="115">USB JTAG/serial debug unit</text>
+                <rect class="d-body" x="150" y="138" width="56" height="22" rx="11"/>
+                <rect class="d-signal-fill" x="214" y="138" width="62" height="22" rx="11"/>
+                <path class="d-signal" d="M300 110h-14M292 104l-7 6 7 6"/>
               </svg>
             </div>
-            <figcaption>Klik hieronder op <strong>Installeren</strong> en kies de module in de lijst.</figcaption>
+            <figcaption>Kies de regel <strong>USB JTAG/serial debug unit</strong> en klik op <strong>Verbinden</strong> (in een Engelse browser: <strong>Connect</strong>). De andere regels horen bij je laptop.</figcaption>
+          </figure>
+        </li>
+        <li class="frame">
+          <figure>
+            <div class="drawing">
+              <svg viewBox="0 0 320 170" role="img" aria-label="Venster met een voortgangsbalk">
+                <rect class="d-body" x="50" y="26" width="220" height="118" rx="8"/>
+                <rect class="d-body" x="76" y="78" width="168" height="16" rx="8"/>
+                <rect class="d-signal-fill" x="76" y="78" width="104" height="16" rx="8"/>
+                <rect class="d-ink" x="76" y="52" width="96" height="7" rx="3"/>
+              </svg>
+            </div>
+            <figcaption>Er opent een venster van het installatieprogramma (in het Engels). Kies daar voor installeren en wacht tot het klaar is. Dat duurt een paar minuten; haal de kabel er niet uit.</figcaption>
           </figure>
         </li>
         <li class="frame">
@@ -218,20 +249,10 @@
                 <path class="d-signal" d="M104 137h4M116 137h4M128 137h4M140 137h4M152 137h4"/>
               </svg>
             </div>
-            <figcaption>Na het installeren vraagt het venster om je wifi. Kies je netwerk en vul het wachtwoord in.</figcaption>
+            <figcaption>Daarna vraagt hetzelfde venster om je wifi. Kies je netwerk en vul het wachtwoord in.</figcaption>
           </figure>
         </li>
       </ol>
-
-      <div class="install">
-        <esp-web-install-button manifest="firmware/mhi-ac.manifest.json">
-          <button slot="activate" class="button button-primary" type="button">Installeren</button>
-          <span slot="unsupported" class="unsupported">Deze browser kan de module niet installeren.
-            Open deze pagina op een laptop of computer in Chrome of Edge.</span>
-          <span slot="not-allowed" class="unsupported">Installeren kan alleen via een beveiligde
-            verbinding (https). Open de pagina via het officiële adres.</span>
-        </esp-web-install-button>
-      </div>
 
       <div class="note">
         <p><strong>Klaar en wifi ingesteld?</strong> Haal de USB-kabel los. De volgende stap doe je
@@ -242,8 +263,12 @@
       <details>
         <summary>Lukt het niet?</summary>
         <div class="details-body">
-        <p><strong>De module staat niet in de lijst.</strong> Probeer een andere USB-kabel. Sommige
-          kabels laden alleen op en sturen geen gegevens.</p>
+        <p><strong>Er staat geen regel met USB JTAG in de lijst.</strong> Je laptop ziet de module
+          niet. Probeer een andere USB-kabel of een andere poort. Sommige kabels laden alleen op en
+          sturen geen gegevens.</p>
+        <p><strong>Ik zie een wit venster "No port selected".</strong> Dat verschijnt als je de lijst
+          sluit zonder iets te kiezen. Klik op <strong>Try Again</strong> en kies de regel met USB
+          JTAG. Drivers downloaden is voor deze module niet nodig.</p>
         <p><strong>Geen knop Installeren te zien.</strong> Je browser ondersteunt dit niet. Gebruik
           Chrome of Edge op een laptop of computer.</p>
         <p><strong>Wifi-venster verscheen niet.</strong> Klik opnieuw op Installeren; het venster

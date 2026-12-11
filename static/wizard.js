@@ -1,22 +1,104 @@
-// Installeren blijft uitgeschakeld tot alle verklaringen in stap 1 zijn aangevinkt.
-// ESP Web Tools heeft zelf geen uitgeschakelde staat; daarom een eigen knop in
-// slot="activate" die echt disabled is.
+// Wizard: één stap per scherm, de stap staat in de URL (#stap-3), zodat je op een
+// ander apparaat verder kunt en de terugknop van de browser werkt.
+// Zonder JavaScript staan alle stappen gewoon onder elkaar.
 (function () {
-  const boxes = Array.from(document.querySelectorAll('#agreements input[type="checkbox"]'));
-  const button = document.getElementById('install-button');
-  const status = document.getElementById('gate-status');
-  if (!boxes.length || !button || !status) return;
+  const TOTAL = 5;
+  const STORAGE_KEY = 'mhi-ac-voorwaarden';
+  const AGREEMENT_VERSION = '1';
 
-  function update() {
-    const done = boxes.filter((box) => box.checked).length;
-    const ready = done === boxes.length;
-    button.disabled = !ready;
-    status.dataset.ready = String(ready);
-    status.textContent = ready
-      ? 'Alles aangevinkt. Je kunt installeren.'
-      : `Vink eerst alle punten bij stap 1 aan (${done} van ${boxes.length}).`;
+  const steps = Array.from(document.querySelectorAll('.step'));
+  // Ankers weghalen: anders springt de browser bij #stap-3 voorbij de voortgang.
+  // Zonder JavaScript blijven de ankers gewoon werken.
+  steps.forEach((s) => { s.dataset.id = s.id; s.removeAttribute('id'); });
+  const byId = (id) => steps.find((s) => s.dataset.id === id);
+  const progress = document.getElementById('progress');
+  const progressLabel = document.getElementById('progress-label');
+  const progressItems = Array.from(document.querySelectorAll('.progress-track li'));
+  const boxes = Array.from(document.querySelectorAll('#agreements input[type="checkbox"]'));
+  const errorBox = document.getElementById('agreements-error');
+  const nextFromAgreements = document.getElementById('agreements-next');
+  const handoffUrl = document.getElementById('handoff-url');
+
+  function accepted() {
+    try { return localStorage.getItem(STORAGE_KEY) === AGREEMENT_VERSION; } catch (e) { return false; }
+  }
+  function remember() {
+    try { localStorage.setItem(STORAGE_KEY, AGREEMENT_VERSION); } catch (e) { /* privémodus: alleen deze sessie */ }
   }
 
-  boxes.forEach((box) => box.addEventListener('change', update));
-  update();
+  function stepFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    return byId(id) || steps[0];
+  }
+
+  function show(step, moveFocus) {
+    // Installeren kan pas na het accepteren van de voorwaarden.
+    if (step.dataset.id === 'stap-2' && !accepted()) {
+      history.replaceState(null, '', '#stap-1');
+      step = byId('stap-1');
+      showErrors('Accepteer eerst de voorwaarden. Daarna kun je installeren.');
+    }
+
+    steps.forEach((s) => s.classList.toggle('is-current', s === step));
+
+    const n = Number(step.dataset.step);
+    progress.hidden = n === 0;
+    progressLabel.textContent = `Stap ${n} van ${TOTAL}`;
+    progressItems.forEach((li, i) => {
+      li.dataset.state = i + 1 < n ? 'done' : i + 1 === n ? 'current' : 'todo';
+    });
+    document.title = `${step.querySelector('.step-title').textContent} – MHI airco`;
+
+    if (moveFocus) {
+      window.scrollTo(0, 0);
+      step.querySelector('.step-title').focus();
+    }
+  }
+
+  function showErrors(message) {
+    const missing = boxes.filter((b) => !b.checked);
+    boxes.forEach((b) => {
+      const invalid = !b.checked;
+      b.closest('.agreement').dataset.invalid = String(invalid);
+      b.setAttribute('aria-invalid', String(invalid));
+    });
+    errorBox.textContent = message ||
+      `Vink alle ${boxes.length} punten aan om verder te gaan. Nog niet aangevinkt: ${missing.length}.`;
+  }
+
+  function clearError(box) {
+    box.closest('.agreement').dataset.invalid = 'false';
+    box.removeAttribute('aria-invalid');
+    const missing = boxes.filter((b) => !b.checked).length;
+    if (missing === 0) errorBox.textContent = '';
+    else if (errorBox.textContent) {
+      errorBox.textContent = `Vink alle ${boxes.length} punten aan om verder te gaan. Nog niet aangevinkt: ${missing}.`;
+    }
+  }
+
+  // Voorwaarden: knop blijft klikbaar; bij ontbrekende vinkjes uitleg bij het vinkje zelf.
+  if (accepted()) boxes.forEach((b) => { b.checked = true; });
+  boxes.forEach((b) => b.addEventListener('change', () => { if (b.checked) clearError(b); }));
+  nextFromAgreements.addEventListener('click', (event) => {
+    if (boxes.every((b) => b.checked)) {
+      remember();
+      return; // de link gaat naar #stap-2
+    }
+    event.preventDefault();
+    showErrors();
+    const firstMissing = boxes.find((b) => !b.checked);
+    errorBox.focus();
+    firstMissing.scrollIntoView({ block: 'center' });
+  });
+
+  // Adres om op de telefoon verder te gaan.
+  if (handoffUrl) {
+    const url = new URL(location.href);
+    url.hash = 'stap-3';
+    handoffUrl.textContent = url.host + url.pathname.replace(/\/index\.html$/, '/') + url.hash;
+  }
+
+  window.addEventListener('hashchange', () => show(stepFromHash(), true));
+  show(stepFromHash(), false);
+  window.scrollTo(0, 0);
 })();

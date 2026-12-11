@@ -95,7 +95,7 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   Uitwerking: geen lap tekst met één vinkje, maar losse, concrete verklaringen om af te
   vinken (ik heb HA; ik kan de groep van de airco uitschakelen; ik begrijp dat de
   fabrieksgarantie kan vervallen; eigen risico), plus een link naar de volledige tekst.
-  De knop "Installeren" blijft uit tot alles is aangevinkt.
+  Installeren kan pas na accepteren (zie Wizard-pagina voor de uitvoering).
 - Juridisch nog te toetsen (KvK-adviseur, samen met de CE-vraag): een disclaimer beperkt
   aansprakelijkheid niet onbeperkt (bijv. niet bij opzet of grove schuld, en
   productaansprakelijkheid is niet uit te sluiten). Niet presenteren als "volledig gedekt".
@@ -108,17 +108,28 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 - `index.html` + `wizard.css` + `wizard.js`, gewone HTML (Jekyll kopieert die ongewijzigd).
   Geen designsysteem: één pagina rechtvaardigt er geen. Alle stijlwaarden staan als tokens
   (CSS-variabelen) bovenin `wizard.css`, met licht en donker via `prefers-color-scheme`.
-- ESP Web Tools heeft geen uitgeschakelde staat. Daarom een eigen knop in
-  `slot="activate"` die `disabled` blijft tot alle vinkjes van stap 1 staan, met een
-  statusregel (`role="status"`) die zegt waarom.
-- Illustraties: gestippelde plekken (`.illustration-placeholder`), `.illustration.wrong`
-  voor "zo niet". Vervangen door lijntekeningen (SVG) op basis van foto's van de maker.
+- Richting "bouwplaat": inkt op koel wit, lijntekeningen, één signaalkleur voor "hier".
+  Systeemletter bewust (geen webfont: privacy, snel, ook op slechte wifi bij de airco).
+- Eén stap per scherm; de stap staat in de URL (`#stap-3`), zodat je op de telefoon verder
+  kunt en de terugknop werkt. JS haalt de sectie-id's weg (anders springt de browser naar
+  het anker, voorbij de voortgang); zonder JS staan alle stappen onder elkaar.
+- Per stap een apparaatkaart: stap 2 op de laptop (Web Serial), stap 3 bij de airco met de
+  telefoon. Stap 2 eindigt met het adres van stap 3 voor op de telefoon.
+- Voorwaarden: "Akkoord, verder" blijft klikbaar (GOV.UK/Vercel: geen vooraf
+  uitgeschakelde knop). Ontbreekt een vinkje: foutsamenvatting met focus, en per vinkje
+  "Nog niet aangevinkt". Akkoord staat in localStorage (`mhi-ac-voorwaarden`, versie 1);
+  `#stap-2` zonder akkoord stuurt terug naar stap 1. Bij een inhoudelijke wijziging van de
+  voorwaarden de versie ophogen.
+- Tekeningen: inline SVG met klassen `.d-*` (kleur via tokens), één handeling per kader,
+  `.frame.is-wrong` voor "niet zo". Nu schematisch getekend; bijwerken naar de echte
+  print en stekker zodra er foto's zijn. Elke stap heeft "Lukt het niet?" met hulp per stap.
 - Lokaal bekijken: `.claude/launch.json` (python http.server op static/).
 - Nog te controleren bij de pilot: teksten in HA bij het koppelen, en of HA de api-sleutel
-  instelt zonder handeling van de gebruiker.
+  instelt zonder handeling van de gebruiker. Mogelijk later: QR-code naar stap 3.
 
 ## Volgende stappen
 1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Nog open uit de
    checklist: GitHub Pages op "GitHub Actions" zetten, eerste release (vereist push).
-2. Wizard-pagina in `static/` bouwen (ESP Web Tools-knop + stappen + `next_url`).
+2. ~~Wizard-pagina~~ (eerste versie 2026-12-11). Open: tekeningen op foto's baseren,
+   zelftest (stap 5) bouwen.
 3. Testen met een nog niet ingebouwd bordje (airco-3 bij de maker), daarna aan de airco.

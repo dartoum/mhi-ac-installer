@@ -89,6 +89,21 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 - Fallback-hotspot (`wifi: ap:`) staat open, zoals in het template. Afweging voor later:
   herstelroute voor leken tegen een open AP zodra wifi een minuut wegvalt.
 
+## Eisen voor de wizard (maker, 2026-12-11)
+- Vóór het flashen een verplichte stap "voorwaarden en eigen risico" die de gebruiker
+  actief accepteert: zelf verantwoordelijk, Home Assistant moet al draaien, enz.
+  Uitwerking: geen lap tekst met één vinkje, maar losse, concrete verklaringen om af te
+  vinken (ik heb HA; ik kan de groep van de airco uitschakelen; ik begrijp dat de
+  fabrieksgarantie kan vervallen; eigen risico), plus een link naar de volledige tekst.
+  De knop "Installeren" blijft uit tot alles is aangevinkt.
+- Juridisch nog te toetsen (KvK-adviseur, samen met de CE-vraag): een disclaimer beperkt
+  aansprakelijkheid niet onbeperkt (bijv. niet bij opzet of grove schuld, en
+  productaansprakelijkheid is niet uit te sluiten). Niet presenteren als "volledig gedekt".
+- Illustraties in IKEA-stijl: eenvoudige lijntekeningen, één handeling per plaatje,
+  weinig of geen tekst erin, waarschuwingen met een duidelijk "niet zo"-plaatje (bijv.
+  stekker verkeerd om). Gebaseerd op eigen foto's van de maker zodat ze kloppen met
+  de echte print en het echte bordje.
+
 ## Volgende stappen
 1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Nog open uit de
    checklist: GitHub Pages op "GitHub Actions" zetten, eerste release (vereist push).

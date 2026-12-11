@@ -128,8 +128,10 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
   instelt zonder handeling van de gebruiker. Mogelijk later: QR-code naar stap 3.
 
 ## Volgende stappen
-1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Nog open uit de
-   checklist: GitHub Pages op "GitHub Actions" zetten, eerste release (vereist push).
+1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Pages staat op
+   "GitHub Actions"; eerste release 26.12.1 gepubliceerd, wizard live op
+   https://dartoum.github.io/mhi-ac-installer/. Nieuwe release: concept nakijken (notes
+   komen in het manifest), dan Actions → Release.
 2. ~~Wizard-pagina~~ (eerste versie 2026-12-11). Open: tekeningen op foto's baseren,
    zelftest (stap 5) bouwen.
 3. Testen met een nog niet ingebouwd bordje (airco-3 bij de maker), daarna aan de airco.

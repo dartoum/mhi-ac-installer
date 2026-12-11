@@ -1,0 +1,85 @@
+# mhi-ac-installer
+
+Browser-installatie en stap-voor-stap-wizard voor ESPHome op MHI-airco's
+(Mitsubishi Heavy Industries), met de TinyTronics Universal Airco Controller V1.4.
+Aangemaakt op 2026-12-11 vanuit `esphome/esphome-project-template`.
+
+Deze repo is OPENBAAR. Geen secrets, IP-adressen, domeinen, namen van HA-diensten of
+andere persoonlijke gegevens committen. De eigen installatie van de maker staat in een
+aparte privé-repo; die is de bron van de geteste config, maar wordt hier niet gekopieerd
+met persoonlijke extra's (zoals regelen op een externe thermostaat).
+
+## Doel
+Iemand met Home Assistant krijgt een bordje (met behuizing en kabel), steekt het met
+USB in een laptop en doorloopt in de browser een simpele wizard:
+1. Installeren: ESP Web Tools flasht de firmware (alleen Chrome/Edge op desktop; Safari
+   en iPhone hebben geen Web Serial).
+2. Wifi: `improv_serial` vraagt in dezelfde stap om netwerk en wachtwoord.
+3. Inbouwen: stroom eraf via de groep, CNS-poort vinden, stekker erin (foto's per stap).
+4. Koppelen: HA vindt het apparaat; de api-sleutel stelt HA in bij het koppelen.
+5. Zelftest: verbinding met de airco OK, en bediening werkt (setpoint-test, zie onder).
+
+Eerste stap is een pilot van 2-3 sets voor bekenden met een MHI, niet te koop.
+Doel van de pilot: de wizard testen met echte gebruikers.
+
+## Gekozen aanpak
+- Hosting: GitHub Pages uit deze repo (de workflows van het template bouwen de firmware
+  en publiceren de pagina). HTTPS is verplicht voor Web Serial; Pages geeft dat.
+  Later eventueel een eigen subdomein via een CNAME, zonder verder iets te veranderen.
+- Eén firmware voor alle bordjes: `name_add_mac_suffix: true`, geen secrets in de
+  firmware, `project` + `dashboard_import` voor adoptie in HA/ESPHome Device Builder.
+- Licentie: Apache-2.0 (uit het template). hberntsens component is MIT; dat past.
+- Naam en teksten: geen "TinyTronics" of Mitsubishi-logo's gebruiken op een manier die
+  suggereert dat het hun product is.
+
+## Hardware (getest bij de maker, SRK35ZS-W)
+- Bordje: TinyTronics Universal Airco Controller V1.4, ESP32-S3.
+- Binnenste rij van 5 pads: `VIN (5-24V DC)`, `21`, `48`, `34`, `GND`
+  = VIN, SCK, MOSI, MISO, GND. De buitenste rij van 4 is voor een ander merk.
+- CNS-poort op de MHI-print (5-polig, JST-XH): pin 1 = +12V, dan SCL, MOSI, MISO, GND.
+  Dat komt één-op-één overeen met de padvolgorde.
+- Grootste installatierisico: een DuPont-stekker past twee kanten op (12V op GND).
+  Plan: een JST-XH-header met nok op het bordje (2,50 mm tegen 2,54 mm pads; over 5 pinnen
+  0,16 mm, eerst proberen) plus een kabel met XH aan beide kanten.
+- SB1 (extra 2,2 kΩ pull-up op MISO): volgens TinyTronics meestal niet nodig. Bij de maker
+  werkt een SRK35ZS-W met SB1 open (0 frame-fouten, setpoint binnen 0,5 s bevestigd).
+  Standaard open laten; de zelftest moet aangeven wanneer SB1 alsnog nodig is.
+- Testen vóór verzenden (als de maker soldeert): geen kortsluiting tussen naburige pinnen,
+  voeden via de header met 12V uit een labvoeding (niet USB), opstarten en wifi.
+
+## Firmware (overnemen uit de geteste privé-config)
+- Component: `github://hberntsen/mhi-ac-ctrl-esp32@1e33554041391d5c63a1c46a5d4537e2c83da2e5`
+  (master van 2026-11-02, bewust vastgezet). Vereist `framework: esp-idf`.
+- `MhiAcCtrl`: mosi GPIO48, miso GPIO34, sclk GPIO21, `use_long_frame: true`.
+- `status_led` op GPIO14 (uit = alles goed).
+- Actieve modus: aan bij `on_client_connected` zodra een client states subscribet
+  (`api.connected: state_subscription_only: true`, zodat `esphome logs` niet telt);
+  uit via een script na 15 min zonder HA. Zonder actieve modus zet de airco zichzelf
+  ~5 min later uit; de afstandsbediening blijft werken.
+- Entiteiten: climate, lamellen op-neer en links-rechts, actieve modus, stille buitenunit,
+  ontdooien, frame-fouten (throttle 1 min), buitentemperatuur, vermogen, energieverbruik.
+- Geen `web_server`: die gaf iedereen op de wifi bediening zonder wachtwoord.
+- Twee bekende gaten in hberntsen: (1) een commando geldt als verstuurd zodra er een
+  geldig frame van de airco binnenkomt, zonder controle dat het is toegepast; (2) valt
+  SPI weg, dan blijft de laatste stand staan (wel +1 frame-fout per 10 s, "No SPI clock").
+  Zonder airco aangesloten is "No SPI clock detected" elke 10 s normaal.
+- Meetlat: frame-fouten onder ~10 per dag.
+
+## Zelftest (nog te bouwen)
+Een MISO-probleem geeft geen frame-fouten, maar genegeerde commando's. Test daarom:
+setpoint +1 °C zonder de airco aan te zetten, wachten tot de airco het terugmeldt
+(max ~15 s), terugzetten. Lukt dat niet terwijl lezen wel werkt: MISO-spanning meten en
+eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome past.
+
+## Open punten
+- Is het TinyTronics-bordje zelf CE-gemarkeerd? Bepaalt of verkoop van gesoldeerde
+  bordjes haalbaar is (RED/GPSR). Navragen bij TinyTronics, daarna KvK-adviseur.
+- Mogelijk later: TinyTronics benaderen met behuizing + installatiepagina als pakket.
+- Andere merken (bijv. Mitsubishi Electric via CN105, ESPHome-component
+  `mitsubishi_cn105`) vallen buiten deze repo tot er vraag naar is.
+
+## Volgende stappen
+1. Template-checklist (issue in deze repo) doorlopen; template-YAML's vervangen door één
+   ESP32-S3-config op basis van de geteste firmware.
+2. Wizard-pagina in `static/` bouwen (ESP Web Tools-knop + stappen + `next_url`).
+3. Testen met een nog niet ingebouwd bordje (airco-3 bij de maker), daarna aan de airco.

@@ -54,6 +54,7 @@
   --focus-width: 3px;
   --content-width: 40rem;
   --tap-min: 3rem;
+  --chevron-size: 0.6rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -333,20 +334,51 @@ strong { font-weight: var(--weight-strong); }
 }
 .form-error:empty { display: none; }
 
+/* Uitklapper: hele rij klikbaar, chevron rechts die omdraait bij openen.
+   Bron: NN/g "Accordion Icons" (2020): de caret is het duidelijkste teken voor uitklappen;
+   geen icoon scoort niet beter dan een verzonnen icoon. */
 details {
-  border-top: var(--border) solid var(--color-line);
-  border-bottom: var(--border) solid var(--color-line);
-  padding: var(--space-3) 0;
+  border: var(--border-strong) solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-sheet);
   margin: 0 0 var(--space-5);
 }
 details summary {
+  list-style: none;
   cursor: pointer;
-  font-weight: var(--weight-strong);
-  min-height: var(--tap-min);
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap-min);
+  padding: var(--space-2) var(--space-4);
+  font-weight: var(--weight-strong);
+  border-radius: var(--radius);
 }
-details[open] summary { margin-bottom: var(--space-2); }
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: "";
+  flex: none;
+  width: var(--chevron-size);
+  height: var(--chevron-size);
+  margin-top: calc(var(--chevron-size) / -3);
+  border-right: var(--border-strong) solid currentColor;
+  border-bottom: var(--border-strong) solid currentColor;
+  transform: rotate(45deg);
+}
+details[open] summary::after {
+  margin-top: calc(var(--chevron-size) / 3);
+  transform: rotate(-135deg);
+}
+details summary:hover { background: var(--color-signal-soft); }
+details:hover { border-color: var(--color-ink-muted); }
+details[open] summary {
+  border-bottom: var(--border) solid var(--color-line);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.details-body {
+  padding: var(--space-3) var(--space-4) var(--space-1);
+}
 
 /* Knoppen */
 .button {
@@ -411,5 +443,6 @@ footer {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .button, .agreement { transition: border-color 120ms ease-out, background-color 120ms ease-out; }
+  .button, .agreement, details, details summary { transition: border-color 120ms ease-out, background-color 120ms ease-out; }
+  details summary::after { transition: transform 150ms ease-out, margin-top 150ms ease-out; }
 }

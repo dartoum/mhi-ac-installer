@@ -78,8 +78,19 @@ eventueel SB1 dichtsolderen. Uitzoeken hoe dit als knop of script in ESPHome pas
 - Andere merken (bijv. Mitsubishi Electric via CN105, ESPHome-component
   `mitsubishi_cn105`) vallen buiten deze repo tot er vraag naar is.
 
+## Firmware in deze repo
+- `mhi-ac.yaml` = kern die HA/Device Builder adopteert; `mhi-ac.factory.yaml` = wat de
+  pagina flasht (improv_serial, project, dashboard_import, update via http_request).
+  Manifest: `firmware/mhi-ac.manifest.json` (geen combined-name, één chip).
+- `api: encryption:` zonder sleutel: HA stelt hem in bij het koppelen. OTA-encryptie
+  is daarom niet verplicht gemaakt in de firmware (er is bij het bouwen geen sleutel).
+- Bewust weggelaten t.o.v. het template: `esp32_improv` (BLE, `authorizer: none`) — wifi
+  gaat via improv_serial; scheelt een open provisioning-kanaal.
+- Fallback-hotspot (`wifi: ap:`) staat open, zoals in het template. Afweging voor later:
+  herstelroute voor leken tegen een open AP zodra wifi een minuut wegvalt.
+
 ## Volgende stappen
-1. Template-checklist (issue in deze repo) doorlopen; template-YAML's vervangen door één
-   ESP32-S3-config op basis van de geteste firmware.
+1. ~~Template-checklist en één ESP32-S3-config~~ (gedaan 2026-12-11). Nog open uit de
+   checklist: GitHub Pages op "GitHub Actions" zetten, eerste release (vereist push).
 2. Wizard-pagina in `static/` bouwen (ESP Web Tools-knop + stappen + `next_url`).
 3. Testen met een nog niet ingebouwd bordje (airco-3 bij de maker), daarna aan de airco.

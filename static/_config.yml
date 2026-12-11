@@ -1,4 +1,3 @@
-# CHANGEME: Set these variable to your liking
-title: ESPHome Project Template
-description: Powered by ESPHome and ESP Web Tools
+title: MHI airco installeren
+description: ESPHome voor MHI-airco's met de Universal Airco Controller V1.4
 theme: jekyll-theme-slate
